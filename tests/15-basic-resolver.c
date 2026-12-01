@@ -70,6 +70,11 @@ int main(int argc, char *argv[])
 	if (rc != __SNR_openat)
 		goto fail;
 
+	if (seccomp_syscall_resolve_name_arch(SCMP_ARCH_ARM, "fadvise64_64") !=
+	    seccomp_syscall_resolve_name_arch(SCMP_ARCH_ARM,
+					      "arm_fadvise64_64"))
+		goto fail;
+
 	while ((arch = arch_list[iter++]) != -1) {
 		int sys;
 		int nr_open;
