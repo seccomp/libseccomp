@@ -20,6 +20,7 @@
  */
 
 #include <stdlib.h>
+#include <string.h>
 #include <errno.h>
 #include <linux/audit.h>
 
@@ -52,6 +53,11 @@ int arm_syscall_resolve_name_munge(const struct arch_def *arch,
 				   const char *name)
 {
 	int sys;
+
+	/* audit and strace report syscall 270 as fadvise64_64, while the
+	 * kernel calls it arm_fadvise64_64 */
+	if (strcmp(name, "fadvise64_64") == 0)
+		name = "arm_fadvise64_64";
 
 	/* NOTE: we don't want to modify the pseudo-syscall numbers */
 	sys = arch->syscall_resolve_name_raw(name);
