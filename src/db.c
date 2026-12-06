@@ -423,6 +423,9 @@ static unsigned int _db_tree_remove(struct db_arg_chain_tree **tree,
 {
 	int cnt = 0;
 	struct db_arg_chain_tree *c_iter;
+	struct db_arg_chain_tree *lvl_p, *lvl_n, *remove_node;
+	unsigned int refs;
+	bool is_head;
 
 	if (tree == NULL || *tree == NULL || node == NULL)
 		return 0;
@@ -451,24 +454,48 @@ static unsigned int _db_tree_remove(struct db_arg_chain_tree **tree,
 	return cnt;
 
 remove:
+	/* Save the incoming references before any link is rewired: the
+	 * tree/parent pointer (if this node heads the level) and the two
+	 * level-neighbour pointers.  A middle node is pointed to by both
+	 * neighbours, and a level head is also pointed to by *tree. */
+	remove_node = c_iter;
+	is_head = (c_iter == *tree);
+	lvl_p = c_iter->lvl_prv;
+	lvl_n = c_iter->lvl_nxt;
+	refs = (is_head ? 1 : 0) +
+	       (lvl_p != NULL ? 1 : 0) +
+	       (lvl_n != NULL ? 1 : 0);
+
 	/* reset the tree pointer if needed */
-	if (c_iter == *tree) {
-		if (c_iter->lvl_prv != NULL)
-			*tree = c_iter->lvl_prv;
-		else
-			*tree = c_iter->lvl_nxt;
+	if (is_head) {
+		*tree = (lvl_p != NULL) ? lvl_p : lvl_n;
+		_db_node_get(*tree);
 	}
 
-	/* remove the node from the current level */
-	if (c_iter->lvl_prv)
-		c_iter->lvl_prv->lvl_nxt = c_iter->lvl_nxt;
-	if (c_iter->lvl_nxt)
-		c_iter->lvl_nxt->lvl_prv = c_iter->lvl_prv;
-	c_iter->lvl_prv = NULL;
-	c_iter->lvl_nxt = NULL;
+	/* remove the node from the current level, transferring the
+	 * neighbour references to the surviving nodes */
+	if (lvl_p)
+		lvl_p->lvl_nxt = _db_node_get(lvl_n);
+	if (lvl_n)
+		lvl_n->lvl_prv = _db_node_get(lvl_p);
+	if (lvl_p) {
+		c_iter->lvl_prv = NULL;
+		cnt += _db_node_put(&lvl_p);
+	}
+	if (lvl_n) {
+		c_iter->lvl_nxt = NULL;
+		cnt += _db_node_put(&lvl_n);
+	}
 
-	/* free the node and any sub-trees */
-	cnt += _db_node_put(&c_iter);
+	/* Drop one reference for each pointer removed above.  Clearing the
+	 * level links first keeps the last-reference cleanup in
+	 * _db_node_put() from touching the neighbours a second time.  Stop
+	 * if the node was already freed (c_iter is updated by _db_node_put()
+	 * when the refcount reaches zero). */
+	while (refs > 0 && c_iter == remove_node) {
+		refs--;
+		cnt += _db_node_put(&c_iter);
+	}
 
 	return cnt;
 }
