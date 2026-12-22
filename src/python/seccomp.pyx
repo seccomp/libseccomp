@@ -221,32 +221,32 @@ cdef class Arch:
     RISCV64 - 64-bit RISC-V
     """
 
-    cdef int _token
+    cdef uint32_t _token
 
-    NATIVE = libseccomp.SCMP_ARCH_NATIVE
-    X86 = libseccomp.SCMP_ARCH_X86
-    X86_64 = libseccomp.SCMP_ARCH_X86_64
-    X32 = libseccomp.SCMP_ARCH_X32
-    ARM = libseccomp.SCMP_ARCH_ARM
-    AARCH64 = libseccomp.SCMP_ARCH_AARCH64
-    LOONGARCH64 = libseccomp.SCMP_ARCH_LOONGARCH64
-    M68K = libseccomp.SCMP_ARCH_M68K
-    MIPS = libseccomp.SCMP_ARCH_MIPS
-    MIPS64 = libseccomp.SCMP_ARCH_MIPS64
-    MIPS64N32 = libseccomp.SCMP_ARCH_MIPS64N32
-    MIPSEL = libseccomp.SCMP_ARCH_MIPSEL
-    MIPSEL64 = libseccomp.SCMP_ARCH_MIPSEL64
-    MIPSEL64N32 = libseccomp.SCMP_ARCH_MIPSEL64N32
-    PARISC = libseccomp.SCMP_ARCH_PARISC
-    PARISC64 = libseccomp.SCMP_ARCH_PARISC64
-    PPC = libseccomp.SCMP_ARCH_PPC
-    PPC64 = libseccomp.SCMP_ARCH_PPC64
-    PPC64LE = libseccomp.SCMP_ARCH_PPC64LE
-    S390 = libseccomp.SCMP_ARCH_S390
-    S390X = libseccomp.SCMP_ARCH_S390X
-    RISCV64 = libseccomp.SCMP_ARCH_RISCV64
+    NATIVE = <uint32_t>libseccomp.SCMP_ARCH_NATIVE
+    X86 = <uint32_t>libseccomp.SCMP_ARCH_X86
+    X86_64 = <uint32_t>libseccomp.SCMP_ARCH_X86_64
+    X32 = <uint32_t>libseccomp.SCMP_ARCH_X32
+    ARM = <uint32_t>libseccomp.SCMP_ARCH_ARM
+    AARCH64 = <uint32_t>libseccomp.SCMP_ARCH_AARCH64
+    LOONGARCH64 = <uint32_t>libseccomp.SCMP_ARCH_LOONGARCH64
+    M68K = <uint32_t>libseccomp.SCMP_ARCH_M68K
+    MIPS = <uint32_t>libseccomp.SCMP_ARCH_MIPS
+    MIPS64 = <uint32_t>libseccomp.SCMP_ARCH_MIPS64
+    MIPS64N32 = <uint32_t>libseccomp.SCMP_ARCH_MIPS64N32
+    MIPSEL = <uint32_t>libseccomp.SCMP_ARCH_MIPSEL
+    MIPSEL64 = <uint32_t>libseccomp.SCMP_ARCH_MIPSEL64
+    MIPSEL64N32 = <uint32_t>libseccomp.SCMP_ARCH_MIPSEL64N32
+    PARISC = <uint32_t>libseccomp.SCMP_ARCH_PARISC
+    PARISC64 = <uint32_t>libseccomp.SCMP_ARCH_PARISC64
+    PPC = <uint32_t>libseccomp.SCMP_ARCH_PPC
+    PPC64 = <uint32_t>libseccomp.SCMP_ARCH_PPC64
+    PPC64LE = <uint32_t>libseccomp.SCMP_ARCH_PPC64LE
+    S390 = <uint32_t>libseccomp.SCMP_ARCH_S390
+    S390X = <uint32_t>libseccomp.SCMP_ARCH_S390X
+    RISCV64 = <uint32_t>libseccomp.SCMP_ARCH_RISCV64
 
-    def __cinit__(self, arch=libseccomp.SCMP_ARCH_NATIVE):
+    def __cinit__(self, arch=<uint32_t>libseccomp.SCMP_ARCH_NATIVE):
         """ Initialize the architecture object.
 
         Arguments:
@@ -256,47 +256,47 @@ cdef class Arch:
         Create an architecture object using the given name or token value.
         """
         if isinstance(arch, int):
-            if arch == libseccomp.SCMP_ARCH_NATIVE:
+            if arch == <uint32_t>libseccomp.SCMP_ARCH_NATIVE:
                 self._token = libseccomp.seccomp_arch_native()
-            elif arch == libseccomp.SCMP_ARCH_X86:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_X86:
                 self._token = libseccomp.SCMP_ARCH_X86
-            elif arch == libseccomp.SCMP_ARCH_X86_64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_X86_64:
                 self._token = libseccomp.SCMP_ARCH_X86_64
-            elif arch == libseccomp.SCMP_ARCH_X32:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_X32:
                 self._token = libseccomp.SCMP_ARCH_X32
-            elif arch == libseccomp.SCMP_ARCH_ARM:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_ARM:
                 self._token = libseccomp.SCMP_ARCH_ARM
-            elif arch == libseccomp.SCMP_ARCH_AARCH64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_AARCH64:
                 self._token = libseccomp.SCMP_ARCH_AARCH64
-            elif arch == libseccomp.SCMP_ARCH_LOONGARCH64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_LOONGARCH64:
                 self._token = libseccomp.SCMP_ARCH_LOONGARCH64
-            elif arch == libseccomp.SCMP_ARCH_M68K:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_M68K:
                 self._token = libseccomp.SCMP_ARCH_M68K
-            elif arch == libseccomp.SCMP_ARCH_MIPS:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPS:
                 self._token = libseccomp.SCMP_ARCH_MIPS
-            elif arch == libseccomp.SCMP_ARCH_MIPS64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPS64:
                 self._token = libseccomp.SCMP_ARCH_MIPS64
-            elif arch == libseccomp.SCMP_ARCH_MIPS64N32:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPS64N32:
                 self._token = libseccomp.SCMP_ARCH_MIPS64N32
-            elif arch == libseccomp.SCMP_ARCH_MIPSEL:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPSEL:
                 self._token = libseccomp.SCMP_ARCH_MIPSEL
-            elif arch == libseccomp.SCMP_ARCH_MIPSEL64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPSEL64:
                 self._token = libseccomp.SCMP_ARCH_MIPSEL64
-            elif arch == libseccomp.SCMP_ARCH_MIPSEL64N32:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_MIPSEL64N32:
                 self._token = libseccomp.SCMP_ARCH_MIPSEL64N32
-            elif arch == libseccomp.SCMP_ARCH_PARISC:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_PARISC:
                 self._token = libseccomp.SCMP_ARCH_PARISC
-            elif arch == libseccomp.SCMP_ARCH_PARISC64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_PARISC64:
                 self._token = libseccomp.SCMP_ARCH_PARISC64
-            elif arch == libseccomp.SCMP_ARCH_PPC:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_PPC:
                 self._token = libseccomp.SCMP_ARCH_PPC
-            elif arch == libseccomp.SCMP_ARCH_PPC64:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_PPC64:
                 self._token = libseccomp.SCMP_ARCH_PPC64
-            elif arch == libseccomp.SCMP_ARCH_PPC64LE:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_PPC64LE:
                 self._token = libseccomp.SCMP_ARCH_PPC64LE
-            elif arch == libseccomp.SCMP_ARCH_S390:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_S390:
                 self._token = libseccomp.SCMP_ARCH_S390
-            elif arch == libseccomp.SCMP_ARCH_S390X:
+            elif arch == <uint32_t>libseccomp.SCMP_ARCH_S390X:
                 self._token = libseccomp.SCMP_ARCH_S390X
             else:
                 self._token = 0;
