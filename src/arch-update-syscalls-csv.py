@@ -30,7 +30,8 @@ import os
 arch_list = [
     'i386', 'x86_64', 'x32', 'arm', 'arm64', 'loongarch64', 'm68k',
     'mipso32', 'mips64', 'mips64n32', 'parisc', 'parisc64', 'powerpc',
-    'powerpc64', 'riscv64', 's390', 's390x', 'sh'
+    'powerpc64', 'riscv32', 'riscv64', 's390', 's390x',
+    'sh'
 ]
 
 ignore_syscall_list = [
@@ -39,7 +40,7 @@ ignore_syscall_list = [
     'exec_with_loader', 'execv', 'file_getattr', 'file_setattr',
     'flush_cache', 'fp_udfiex_crtl', 'getdomainname', 'getdtablesize',
     'gethostname', 'getunwind', 'getxgid', 'getxpid', 'getxuid',
-    'kern_features', 'llseek', 'madvise1', 'memory_ordering', 'metag_get_tls',
+    'kern_features', 'madvise1', 'memory_ordering', 'metag_get_tls',
     'metag_set_fpu_flags', 'metag_set_tls', 'metag_setglobalbit',
     'mq_getsetaddr', 'old_adjtimex', 'old_getpagesize', 'oldumount',
     'or1k_atomic', 'osf_fstat', 'osf_fstatfs', 'osf_fstatfs64',

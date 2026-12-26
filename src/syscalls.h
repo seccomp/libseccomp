@@ -30,6 +30,7 @@
 #include "arch-x86_64.h"
 #include "arch-x86.h"
 #include "arch-x86.h"
+#include "arch-riscv32.h"
 #include "arch-riscv64.h"
 
 /* NOTE: changes to the arch_syscall_table layout may require changes to the
@@ -76,6 +77,8 @@ struct arch_syscall_table {
 	int ppc64;
 	enum scmp_kver ppc64_kver;
 
+	int riscv32;
+	enum scmp_kver riscv32_kver;
 	int riscv64;
 	enum scmp_kver riscv64_kver;
 

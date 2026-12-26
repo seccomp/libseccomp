@@ -547,6 +547,58 @@ function dump_lib_ppc64() {
 }
 
 #
+# Dump the riscv32 system syscall table
+#
+# Arguments:
+#     1    path to the kernel source
+#
+#  Dump the architecture's syscall table to stdout.
+#
+function dump_sys_riscv32() {
+	if [[ -e $1/arch/riscv/kernel/Makefile.syscalls ]]; then
+		dump_from_syscall_tbl "$1/scripts/syscall.tbl" \
+			32 riscv memfd_secret
+		return
+	fi
+
+	local sed_filter=""
+
+	sed_filter+='s/__NR3264_fadvise64/223/;'
+	sed_filter+='s/__NR3264_fcntl/25/;'
+	sed_filter+='s/__NR3264_fstatfs/44/;'
+	sed_filter+='s/__NR3264_ftruncate/46/;'
+	sed_filter+='s/__NR3264_lseek/62/;'
+	sed_filter+='s/__NR3264_mmap/222/;'
+	sed_filter+='s/__NR3264_sendfile/71/;'
+	sed_filter+='s/__NR3264_statfs/43/;'
+	sed_filter+='s/__NR3264_truncate/45/;'
+
+	# NOTE: use the 32-bit definitions even if gcc targets a 64-bit system
+	gcc -E -dM -I$1/arch/riscv/include/uapi -I$1/include/uapi \
+		-U__LP64__ -U__SIZEOF_POINTER__ -D__SIZEOF_POINTER__=4 \
+		-D__ARCH_WANT_MEMFD_SECRET \
+		$1/arch/riscv/include/uapi/asm/unistd.h | \
+		grep "^#define __NR_" | \
+		sed '/__NR_syscalls/d' | \
+		sed 's/(__NR_arch_specific_syscall + 14)/258/' | \
+		sed 's/(__NR_arch_specific_syscall + 15)/259/' | \
+		sed '/__NR_arch_specific_syscall/d' | \
+		sed 's/#define[ \t]\+__NR_\([^ \t]\+\)[ \t]\+\(.*\)/\1,\2/' | \
+		sed $sed_filter | sort
+}
+
+#
+# Dump the riscv32 library syscall table
+#
+#  Dump the library's syscall table to stdout.
+#
+function dump_lib_riscv32() {
+	# NOTE: no syscalls are multiplexed on riscv32, simply drop the pseudo
+	#       syscalls
+	dump_lib_arch riscv32 | sed '/,-[0-9]\+$/d'
+}
+
+#
 # Dump the riscv64 system syscall table
 #
 # Arguments:
@@ -712,6 +764,9 @@ function dump_sys() {
 	ppc64)
 		dump_sys_ppc64 "$2"
 		;;
+	riscv32)
+		dump_sys_riscv32 "$2"
+		;;
 	riscv64)
 		dump_sys_riscv64 "$2"
 		;;
@@ -785,6 +840,9 @@ function dump_lib() {
 	ppc64)
 		dump_lib_ppc64
 		;;
+	riscv32)
+		dump_lib_riscv32
+		;;
 	riscv64)
 		dump_lib_riscv64
 		;;
@@ -833,7 +891,7 @@ function gen_csv() {
 	abi_list+=" mips mips64 mips64n32"
 	abi_list+=" parisc parisc64"
 	abi_list+=" ppc ppc64"
-	abi_list+=" riscv64"
+	abi_list+=" riscv32 riscv64"
 	abi_list+=" s390 s390x"
 	abi_list+=" sh"
 
@@ -946,7 +1004,7 @@ if [[ $opt_arches == "" ]]; then
 		mips mips64 mips64n32 \
 		parisc parisc64 \
 		ppc ppc64 \
-		riscv64 \
+		riscv32 riscv64 \
 		s390 s390x \
 		sh"
 fi
