@@ -286,6 +286,36 @@
 #define __PNR_listns				-10252
 #define __PNR_rseq_slice_yield			-10253
 #define __PNR_uprobe				-10254
+#define __PNR_adjtimex				-10255
+#define __PNR_clock_adjtime			-10256
+#define __PNR_clock_getres			-10257
+#define __PNR_clock_gettime			-10258
+#define __PNR_clock_nanosleep			-10259
+#define __PNR_clock_settime			-10260
+#define __PNR_fcntl				-10261
+#define __PNR_fstatfs				-10262
+#define __PNR_ftruncate				-10263
+#define __PNR_futex				-10264
+#define __PNR_gettimeofday			-10265
+#define __PNR_io_getevents			-10266
+#define __PNR_llseek				-10267
+#define __PNR_lseek				-10268
+#define __PNR_mq_timedreceive			-10269
+#define __PNR_mq_timedsend			-10270
+#define __PNR_nanosleep				-10271
+#define __PNR_pselect6				-10272
+#define __PNR_rt_sigtimedwait			-10273
+#define __PNR_sched_rr_get_interval		-10274
+#define __PNR_sendfile				-10275
+#define __PNR_settimeofday			-10276
+#define __PNR_statfs				-10277
+#define __PNR_timer_gettime			-10278
+#define __PNR_timer_settime			-10279
+#define __PNR_timerfd_gettime			-10280
+#define __PNR_timerfd_settime			-10281
+#define __PNR_truncate				-10282
+#define __PNR_utimensat				-10283
+#define __PNR_wait4				-10284
 
 /*
  * libseccomp syscall definitions
@@ -331,7 +361,11 @@
 
 #define __SNR_add_key			__NR_add_key
 
+#ifdef __NR_adjtimex
 #define __SNR_adjtimex			__NR_adjtimex
+#else
+#define __SNR_adjtimex			__PNR_adjtimex
+#endif
 
 #ifdef __NR_afs_syscall
 #define __SNR_afs_syscall		__NR_afs_syscall
@@ -451,7 +485,11 @@
 
 #define __SNR_chroot			__NR_chroot
 
+#ifdef __NR_clock_adjtime
 #define __SNR_clock_adjtime		__NR_clock_adjtime
+#else
+#define __SNR_clock_adjtime		__PNR_clock_adjtime
+#endif
 
 #ifdef __NR_clock_adjtime64
 #define __SNR_clock_adjtime64		__NR_clock_adjtime64
@@ -459,7 +497,11 @@
 #define __SNR_clock_adjtime64		__PNR_clock_adjtime64
 #endif
 
+#ifdef __NR_clock_getres
 #define __SNR_clock_getres		__NR_clock_getres
+#else
+#define __SNR_clock_getres		__PNR_clock_getres
+#endif
 
 #ifdef __NR_clock_getres_time64
 #define __SNR_clock_getres_time64	__NR_clock_getres_time64
@@ -467,7 +509,11 @@
 #define __SNR_clock_getres_time64	__PNR_clock_getres_time64
 #endif
 
+#ifdef __NR_clock_gettime
 #define __SNR_clock_gettime		__NR_clock_gettime
+#else
+#define __SNR_clock_gettime		__PNR_clock_gettime
+#endif
 
 #ifdef __NR_clock_gettime64
 #define __SNR_clock_gettime64		__NR_clock_gettime64
@@ -475,7 +521,11 @@
 #define __SNR_clock_gettime64		__PNR_clock_gettime64
 #endif
 
+#ifdef __NR_clock_nanosleep
 #define __SNR_clock_nanosleep		__NR_clock_nanosleep
+#else
+#define __SNR_clock_nanosleep		__PNR_clock_nanosleep
+#endif
 
 #ifdef __NR_clock_nanosleep_time64
 #define __SNR_clock_nanosleep_time64	__NR_clock_nanosleep_time64
@@ -483,7 +533,11 @@
 #define __SNR_clock_nanosleep_time64	__PNR_clock_nanosleep_time64
 #endif
 
+#ifdef __NR_clock_settime
 #define __SNR_clock_settime		__NR_clock_settime
+#else
+#define __SNR_clock_settime		__PNR_clock_settime
+#endif
 
 #ifdef __NR_clock_settime64
 #define __SNR_clock_settime64		__NR_clock_settime64
@@ -745,7 +799,11 @@
 #define __SNR_ftruncate64		__PNR_ftruncate64
 #endif
 
+#ifdef __NR_futex
 #define __SNR_futex			__NR_futex
+#else
+#define __SNR_futex			__PNR_futex
+#endif
 
 #define __SNR_futex_requeue		__NR_futex_requeue
 
@@ -945,7 +1003,11 @@
 
 #define __SNR_gettid			__NR_gettid
 
+#ifdef __NR_gettimeofday
 #define __SNR_gettimeofday		__NR_gettimeofday
+#else
+#define __SNR_gettimeofday		__PNR_gettimeofday
+#endif
 
 #ifdef __NR_getuid
 #define __SNR_getuid			__NR_getuid
@@ -993,7 +1055,11 @@
 
 #define __SNR_io_destroy		__NR_io_destroy
 
+#ifdef __NR_io_getevents
 #define __SNR_io_getevents		__NR_io_getevents
+#else
+#define __SNR_io_getevents		__PNR_io_getevents
+#endif
 
 #ifdef __NR_io_pgetevents
 #define __SNR_io_pgetevents		__NR_io_pgetevents
@@ -1101,6 +1167,12 @@
 
 #define __SNR_llistxattr		__NR_llistxattr
 
+#ifdef __NR_llseek
+#define __SNR_llseek			__NR_llseek
+#else
+#define __SNR_llseek			__PNR_llseek
+#endif
+
 #ifdef __NR_lock
 #define __SNR_lock			__NR_lock
 #else
@@ -1111,7 +1183,11 @@
 
 #define __SNR_lremovexattr		__NR_lremovexattr
 
+#ifdef __NR_lseek
 #define __SNR_lseek			__NR_lseek
+#else
+#define __SNR_lseek			__PNR_lseek
+#endif
 
 #define __SNR_lsetxattr			__NR_lsetxattr
 
@@ -1243,7 +1319,11 @@
 
 #define __SNR_mq_open			__NR_mq_open
 
+#ifdef __NR_mq_timedreceive
 #define __SNR_mq_timedreceive		__NR_mq_timedreceive
+#else
+#define __SNR_mq_timedreceive		__PNR_mq_timedreceive
+#endif
 
 #ifdef __NR_mq_timedreceive_time64
 #define __SNR_mq_timedreceive_time64	__NR_mq_timedreceive_time64
@@ -1251,7 +1331,11 @@
 #define __SNR_mq_timedreceive_time64	__PNR_mq_timedreceive_time64
 #endif
 
+#ifdef __NR_mq_timedsend
 #define __SNR_mq_timedsend		__NR_mq_timedsend
+#else
+#define __SNR_mq_timedsend		__PNR_mq_timedsend
+#endif
 
 #ifdef __NR_mq_timedsend_time64
 #define __SNR_mq_timedsend_time64	__NR_mq_timedsend_time64
@@ -1305,7 +1389,11 @@
 
 #define __SNR_name_to_handle_at			__NR_name_to_handle_at
 
+#ifdef __NR_nanosleep
 #define __SNR_nanosleep			__NR_nanosleep
+#else
+#define __SNR_nanosleep			__PNR_nanosleep
+#endif
 
 #ifdef __NR_newfstatat
 #define __SNR_newfstatat		__NR_newfstatat
@@ -1493,7 +1581,11 @@
 #define __SNR_profil			__PNR_profil
 #endif
 
+#ifdef __NR_pselect6
 #define __SNR_pselect6			__NR_pselect6
+#else
+#define __SNR_pselect6			__PNR_pselect6
+#endif
 
 #ifdef __NR_pselect6_time64
 #define __SNR_pselect6_time64		__NR_pselect6_time64
@@ -1647,7 +1739,11 @@
 
 #define __SNR_rt_sigsuspend		__NR_rt_sigsuspend
 
+#ifdef __NR_rt_sigtimedwait
 #define __SNR_rt_sigtimedwait		__NR_rt_sigtimedwait
+#else
+#define __SNR_rt_sigtimedwait		__PNR_rt_sigtimedwait
+#endif
 
 #ifdef __NR_rt_sigtimedwait_time64
 #define __SNR_rt_sigtimedwait_time64	__NR_rt_sigtimedwait_time64
@@ -1705,7 +1801,11 @@
 
 #define __SNR_sched_getscheduler	__NR_sched_getscheduler
 
+#ifdef __NR_sched_rr_get_interval
 #define __SNR_sched_rr_get_interval	__NR_sched_rr_get_interval
+#else
+#define __SNR_sched_rr_get_interval	__PNR_sched_rr_get_interval
+#endif
 
 #ifdef __NR_sched_rr_get_interval_time64
 #define __SNR_sched_rr_get_interval_time64	__NR_sched_rr_get_interval_time64
@@ -1953,7 +2053,11 @@
 #define __SNR_setsockopt		__PNR_setsockopt
 #endif
 
+#ifdef __NR_settimeofday
 #define __SNR_settimeofday		__NR_settimeofday
+#else
+#define __SNR_settimeofday		__PNR_settimeofday
+#endif
 
 #ifdef __NR_setuid
 #define __SNR_setuid			__NR_setuid
@@ -2229,7 +2333,11 @@
 
 #define __SNR_timer_getoverrun		__NR_timer_getoverrun
 
+#ifdef __NR_timer_gettime
 #define __SNR_timer_gettime		__NR_timer_gettime
+#else
+#define __SNR_timer_gettime		__PNR_timer_gettime
+#endif
 
 #ifdef __NR_timer_gettime64
 #define __SNR_timer_gettime64		__NR_timer_gettime64
@@ -2237,7 +2345,11 @@
 #define __SNR_timer_gettime64		__PNR_timer_gettime64
 #endif
 
+#ifdef __NR_timer_settime
 #define __SNR_timer_settime		__NR_timer_settime
+#else
+#define __SNR_timer_settime		__PNR_timer_settime
+#endif
 
 #ifdef __NR_timer_settime64
 #define __SNR_timer_settime64		__NR_timer_settime64
@@ -2253,7 +2365,11 @@
 
 #define __SNR_timerfd_create		__NR_timerfd_create
 
+#ifdef __NR_timerfd_gettime
 #define __SNR_timerfd_gettime		__NR_timerfd_gettime
+#else
+#define __SNR_timerfd_gettime		__PNR_timerfd_gettime
+#endif
 
 #ifdef __NR_timerfd_gettime64
 #define __SNR_timerfd_gettime64		__NR_timerfd_gettime64
@@ -2261,7 +2377,11 @@
 #define __SNR_timerfd_gettime64		__PNR_timerfd_gettime64
 #endif
 
+#ifdef __NR_timerfd_settime
 #define __SNR_timerfd_settime		__NR_timerfd_settime
+#else
+#define __SNR_timerfd_settime		__PNR_timerfd_settime
+#endif
 
 #ifdef __NR_timerfd_settime64
 #define __SNR_timerfd_settime64		__NR_timerfd_settime64
@@ -2381,7 +2501,11 @@
 #define __SNR_utime			__PNR_utime
 #endif
 
+#ifdef __NR_utimensat
 #define __SNR_utimensat			__NR_utimensat
+#else
+#define __SNR_utimensat			__PNR_utimensat
+#endif
 
 #ifdef __NR_utimensat_time64
 #define __SNR_utimensat_time64		__NR_utimensat_time64
@@ -2423,7 +2547,11 @@
 #define __SNR_vserver			__PNR_vserver
 #endif
 
+#ifdef __NR_wait4
 #define __SNR_wait4			__NR_wait4
+#else
+#define __SNR_wait4			__PNR_wait4
+#endif
 
 #define __SNR_waitid			__NR_waitid
 
