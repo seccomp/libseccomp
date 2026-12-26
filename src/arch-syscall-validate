@@ -946,6 +946,7 @@ if [[ $opt_arches == "" ]]; then
 		mips mips64 mips64n32 \
 		parisc parisc64 \
 		ppc ppc64 \
+		riscv64 \
 		s390 s390x \
 		sh"
 fi
