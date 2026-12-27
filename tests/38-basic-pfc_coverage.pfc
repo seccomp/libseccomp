@@ -696,6 +696,41 @@ if ($arch == 1073741866)
             action KILL;
   # default action
   action ALLOW;
+# filter for arch riscv32 (1073742067)
+if ($arch == 1073742067)
+  # filter for syscall "open" (4294957130) [priority: 65535]
+  if ($syscall == 4294957130)
+    action KILL;
+  # filter for syscall "fstat" (4294957050) [priority: 65535]
+  if ($syscall == 4294957050)
+    action KILL_PROCESS;
+  # filter for syscall "exit_group" (94) [priority: 65535]
+  if ($syscall == 94)
+    action LOG;
+  # filter for syscall "exit" (93) [priority: 65535]
+  if ($syscall == 93)
+    action TRACE(1);
+  # filter for syscall "close" (57) [priority: 65535]
+  if ($syscall == 57)
+    action ERRNO(1);
+  # filter for syscall "write" (64) [priority: 65532]
+  if ($syscall == 64)
+    if ($a0 == 0)
+    else
+      if ($a1 > 1)
+      else
+        if ($a2 >= 2)
+        else
+          action TRAP(0);
+  # filter for syscall "read" (63) [priority: 65531]
+  if ($syscall == 63)
+    if ($a0 == 0)
+      if ($a1 >= 1)
+        if ($a2 > 2)
+          if ($a3 & 0x0000000f == 3)
+            action KILL;
+  # default action
+  action ALLOW;
 # filter for arch riscv64 (3221225715)
 if ($arch == 3221225715)
   # filter for syscall "open" (4294957130) [priority: 65535]

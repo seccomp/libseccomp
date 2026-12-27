@@ -44,6 +44,7 @@
 #include "arch-parisc64.h"
 #include "arch-ppc.h"
 #include "arch-ppc64.h"
+#include "arch-riscv32.h"
 #include "arch-riscv64.h"
 #include "arch-s390.h"
 #include "arch-s390x.h"
@@ -139,6 +140,9 @@ int main(int argc, char *argv[])
 		case SCMP_ARCH_PPC64:
 		case SCMP_ARCH_PPC64LE:
 			sys = ppc64_syscall_iterate(iter);
+			break;
+		case SCMP_ARCH_RISCV32:
+			sys = riscv32_syscall_iterate(iter);
 			break;
 		case SCMP_ARCH_RISCV64:
 			sys = riscv64_syscall_iterate(iter);
