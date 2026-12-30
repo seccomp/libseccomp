@@ -363,10 +363,18 @@ API int seccomp_merge(scmp_filter_ctx ctx_dst, scmp_filter_ctx ctx_src)
 	if (db_col_valid(col_dst) || db_col_valid(col_src))
 		return _rc_filter(-EINVAL);
 
-	/* NOTE: only the default action, NNP, and TSYNC settings must match */
+	/* ensure both filters have identical attributes */
 	if ((col_dst->attr.act_default != col_src->attr.act_default) ||
+	    (col_dst->attr.act_badarch != col_src->attr.act_badarch) ||
 	    (col_dst->attr.nnp_enable != col_src->attr.nnp_enable) ||
-	    (col_dst->attr.tsync_enable != col_src->attr.tsync_enable))
+	    (col_dst->attr.tsync_enable != col_src->attr.tsync_enable) ||
+	    (col_dst->attr.api_tskip != col_src->attr.api_tskip) ||
+	    (col_dst->attr.log_enable != col_src->attr.log_enable) ||
+	    (col_dst->attr.spec_allow != col_src->attr.spec_allow) ||
+	    (col_dst->attr.optimize != col_src->attr.optimize) ||
+	    (col_dst->attr.api_sysrawrc != col_src->attr.api_sysrawrc) ||
+	    (col_dst->attr.wait_killable_recv !=
+	     col_src->attr.wait_killable_recv))
 		return _rc_filter(-EINVAL);
 
 	return _rc_filter(db_col_merge(col_dst, col_src));

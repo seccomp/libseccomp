@@ -234,6 +234,43 @@ int main(int argc, char *argv[])
 	rc = seccomp_merge(ctx, NULL);
 	if (rc == 0)
 		return -1;
+	{
+		scmp_filter_ctx ctx_src = seccomp_init(SCMP_ACT_ALLOW);
+		if (ctx_src == NULL)
+			return -1;
+		rc = seccomp_attr_set(ctx_src, SCMP_FLTATR_ACT_BADARCH,
+				      SCMP_ACT_ALLOW);
+		if (rc != 0)
+			return -1;
+		rc = seccomp_merge(ctx, ctx_src);
+		if (rc != -EINVAL)
+			return -1;
+		seccomp_release(ctx_src);
+
+		ctx_src = seccomp_init(SCMP_ACT_ALLOW);
+		if (ctx_src == NULL)
+			return -1;
+		rc = seccomp_attr_set(ctx_src, SCMP_FLTATR_CTL_OPTIMIZE, 2);
+		if (rc != 0)
+			return -1;
+		rc = seccomp_merge(ctx, ctx_src);
+		if (rc != -EINVAL)
+			return -1;
+		seccomp_release(ctx_src);
+
+		if (api >= 3) {
+			ctx_src = seccomp_init(SCMP_ACT_ALLOW);
+			if (ctx_src == NULL)
+				return -1;
+			rc = seccomp_attr_set(ctx_src, SCMP_FLTATR_CTL_LOG, 1);
+			if (rc != 0)
+				return -1;
+			rc = seccomp_merge(ctx, ctx_src);
+			if (rc != -EINVAL)
+				return -1;
+			seccomp_release(ctx_src);
+		}
+	}
 	seccomp_release(ctx);
 	ctx = NULL;
 
